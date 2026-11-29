@@ -5,8 +5,19 @@ permissions:
   actions: write
 
 on:
-  workflow_dispatch:
-  #push:
+  workflow_dispatch: 
+    inputs:
+      with_btf:
+        description: '内核加 BTF（honk 内核必需，会把 KERNEL_SIZE 抬到 8192k）'
+        required: true
+        default: true
+        type: boolean
+      with_daed:
+        description: '交叉编译 并打进固件'
+        required: true
+        default: true
+        type: boolean
+   #push:
   schedule:
     - cron: "0 5/3 * * *"
 
@@ -18,6 +29,9 @@ env:
   RELEASE_PREFIX: main
   NSS_PACKAGES_REPOSITORY: kuncy7/nss-packages
   NSS_PACKAGES_REPOSITORY_BRANCH: ipq50xx-rebase
+  WITH_DAED: ${{ inputs.with_daed }}
+  WITH_BTF: ${{ inputs.with_btf }}
+  TZ: Asia/Shanghai
 
 jobs:
   check_commits:
